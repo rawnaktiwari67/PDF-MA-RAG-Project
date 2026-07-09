@@ -1,0 +1,33 @@
+# Core orchestration
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-openai==0.2.9      # also used to talk to Grok (xAI's OpenAI-compatible API)
+langchain-anthropic==0.3.0   # optional: only if LLM_PROVIDER=anthropic
+langchain-chroma==0.2.4
+
+# Local embeddings (default). Runs an offline HuggingFace model, no API key.
+# sentence-transformers pulls in torch — a large one-time download.
+# Only needed when EMBEDDING_PROVIDER=local (the default).
+langchain-huggingface==0.1.2
+sentence-transformers==3.3.1
+
+# Vector database (local, persistent).
+# 1.x is the Rust-backed build with self-contained wheels — no C++ compiler
+# needed on Windows (0.5.x depended on chroma-hnswlib, which builds from
+# source on some Python/OS combinations).
+chromadb==1.0.15
+
+# PDF parsing
+pypdf==5.1.0
+
+# UI
+streamlit==1.40.1
+
+# Secrets / configuration
+python-dotenv==1.0.1
+
+# Pinned to keep the whole tree consistent on Python 3.12: langchain caps
+# numpy <2.0, while sentence-transformers otherwise pulls numpy 2.x + a scipy
+# that requires it. numpy 1.26 + scipy 1.13 satisfy every package at once.
+numpy==1.26.4
+scipy==1.13.1

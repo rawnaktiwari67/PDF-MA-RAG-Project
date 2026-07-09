@@ -1,0 +1,19 @@
+# docker-compose.yml — one-command run: `docker compose up --build`
+#
+# WHY compose for a single service: it captures the three things you'd
+# otherwise have to remember as flags every time — the port mapping, the
+# .env file, and the volume that keeps the Chroma index alive across
+# container restarts (so you don't pay to re-embed after every `up`).
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    # API keys are injected at runtime from the git-ignored .env file —
+    # they are never baked into the image, so the image itself is safe to share.
+    env_file:
+      - .env
+    volumes:
+      # Persist the vector index on the host. Delete ./chroma_db to reset.
+      - ./chroma_db:/app/chroma_db
+    restart: unless-stopped

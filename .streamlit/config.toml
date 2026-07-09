@@ -1,0 +1,16 @@
+# Base theme. Fine-grained styling (gradients, glass panels, chat bubbles)
+# is layered on top via injected CSS in app.py. Keeping the palette here in
+# sync means Streamlit's built-in widgets match the custom UI on first paint.
+[theme]
+base = "dark"
+primaryColor = "#7c6cff"
+backgroundColor = "#0b0b12"
+secondaryBackgroundColor = "#13131d"
+textColor = "#ececf3"
+font = "sans serif"
+
+[server]
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Local vector store (regenerated from the source PDF on demand)
+chroma_db/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Streamlit local state
+.streamlit/secrets.toml
+
+# Local eval data / outputs (keep the committed template, ignore real runs)
+eval/dataset.json
+eval/*results*.json
+results*.json
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,27 @@
+{
+  "_comment": "Template evaluation set. Copy to dataset.json and replace with questions about YOUR PDF. 'expected_pages' are 1-indexed and feed the retrieval hit-rate; 'expected_answer' is the reference the LLM judge grades against; set 'unanswerable': true for questions the document cannot answer (these test the refusal guardrail).",
+  "questions": [
+    {
+      "question": "What is the main topic of the document?",
+      "expected_answer": "Replace with the correct answer for your PDF.",
+      "expected_pages": [1],
+      "unanswerable": false
+    },
+    {
+      "question": "What is the stated deadline or key date mentioned?",
+      "expected_answer": "Replace with the correct answer for your PDF.",
+      "expected_pages": [2],
+      "unanswerable": false
+    },
+    {
+      "question": "Who is the author or issuing organisation?",
+      "expected_answer": "Replace with the correct answer for your PDF.",
+      "expected_pages": [1],
+      "unanswerable": false
+    },
+    {
+      "question": "What was the box-office revenue of the 1994 film Speed?",
+      "unanswerable": true
+    }
+  ]
+}

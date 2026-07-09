@@ -1,0 +1,15 @@
+# Keep the image small and the build cache stable — and keep secrets out of
+# the image entirely (.env is provided at runtime via compose's env_file).
+.env
+chroma_db/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.idea/
+.vscode/
+eval/dataset.json
+results*.json
+README.md
