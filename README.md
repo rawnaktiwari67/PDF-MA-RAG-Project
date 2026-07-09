@@ -87,6 +87,35 @@ With the defaults (`local` + `groq`), **`GROQ_API_KEY` is the only key you need*
 
 ---
 
+## Deployment
+
+The app builds its vector store per session from the uploaded PDF, so it needs no persistent disk — just a host that can run a long-lived Streamlit process. Two free options below.
+
+> **Why not Vercel?** Vercel is serverless (stateless functions, no persistent WebSocket server) and caps a function at 250 MB unzipped. Streamlit needs a long-running server, and this app's `torch` + `chromadb` stack is well over that limit. Use one of the hosts below instead.
+
+### Streamlit Community Cloud (recommended, ~2 min)
+
+1. Push this repo to GitHub (already done).
+2. Go to <https://share.streamlit.io> and sign in with GitHub.
+3. **New app** → pick this repo, branch `main`, main file `app.py`.
+4. **Advanced settings → Python version: 3.12.** This is required — `requirements.txt` pins `numpy==1.26.4`, which has no wheels for Python 3.13.
+5. Under **Secrets**, paste your key in TOML form (Streamlit exposes these as environment variables, which is exactly how the app reads config):
+   ```toml
+   GROQ_API_KEY = "gsk_your_key_here"
+   # optional overrides:
+   # EMBEDDING_PROVIDER = "local"
+   # LLM_PROVIDER = "groq"
+   ```
+6. **Deploy.** First boot is slow (it downloads `torch` + the local embedding model). If the 1 GB tier runs out of memory on the local embedder, switch to a hosted embedder by adding `EMBEDDING_PROVIDER = "openai"` and `OPENAI_API_KEY = "sk-..."` to Secrets — that drops the `torch` dependency entirely.
+
+### Hugging Face Spaces (alternative, uses the existing Dockerfile)
+
+1. Create a new **Space** → SDK **Docker** → link this repo (or push to it).
+2. The included `Dockerfile` already exposes `8501` and binds `0.0.0.0`, so it runs as-is.
+3. In **Settings → Variables and secrets**, add `GROQ_API_KEY`.
+
+---
+
 ## Design decisions
 
 **Why chunk overlap exists.** A hard split at exactly 1,000 characters will sometimes cut a sentence — or the single fact that answers a question — clean in half, leaving it in neither chunk's "center of gravity" and hard to retrieve. The 150-character overlap means each chunk carries the tail of its neighbour, so ideas that straddle a boundary still land wholly inside at least one retrievable chunk.
